@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#c9ebf5" />
+  <link rel="icon" href="data:," />
+  <title>Blockhaven — a little world to build</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <div id="world" aria-label="3D voxel world"></div>
+    <div class="sky-wash"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Blockhaven home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>block<span class="brand-light">haven</span></span></a>
+      <div class="world-pill"><span class="live-dot"></span><span>MEADOW ISLAND</span><span class="pill-divider"></span><span id="coords">0, 0</span></div>
+      <button class="icon-button sound-button" id="soundToggle" aria-label="Toggle sound" title="Sound on/off"><span id="soundIcon">♫</span></button>
+    </header>
+
+    <section class="quest-card">
+      <div class="quest-icon">✦</div>
+      <div><p class="eyebrow">A LITTLE ADVENTURE</p><h1>Make it yours.</h1><p class="quest-copy">Gather blocks. Build something lovely.</p></div>
+      <button class="quest-close" id="questClose" aria-label="Dismiss tip">×</button>
+    </section>
+
+    <div class="center-reticle" aria-hidden="true"><span></span></div>
+    <div class="target-label" id="targetLabel">Aim at a block</div>
+
+    <aside class="build-panel">
+      <div class="panel-heading"><div><p class="eyebrow">YOUR TOOLKIT</p><h2>Build blocks</h2></div><span class="bag-icon">▦</span></div>
+      <div class="block-list" role="group" aria-label="Select a block to place">
+        <button class="block-card selected" data-block="grass" aria-pressed="true"><span class="cube-icon grass-cube"><i></i></span><span class="block-name">Grass</span><span class="block-count" id="count-grass">24</span></button>
+        <button class="block-card" data-block="stone" aria-pressed="false"><span class="cube-icon stone-cube"><i></i></span><span class="block-name">Stone</span><span class="block-count" id="count-stone">18</span></button>
+        <button class="block-card" data-block="wood" aria-pressed="false"><span class="cube-icon wood-cube"><i></i></span><span class="block-name">Wood</span><span class="block-count" id="count-wood">18</span></button>
+      </div>
+      <div class="panel-hint"><span class="hint-key">1</span><span class="hint-key">2</span><span class="hint-key">3</span><span>to switch blocks</span></div>
+    </aside>
+
+    <div class="status-pill"><span class="sun-icon">☀</span><span>Sunny day</span><span class="status-sep"></span><span id="builtCount">0</span><span>placed</span></div>
+
+    <div class="controls-hint"><span class="keyboard-key">W</span><span class="keyboard-key">A</span><span class="keyboard-key">S</span><span class="keyboard-key">D</span><span class="hint-word">move</span><span class="hint-gap"></span><span class="keyboard-key">SPACE</span><span class="hint-word">jump</span></div>
+
+    <div class="mobile-controls">
+      <div class="joystick-zone" id="joystick" aria-label="Movement joystick"><div class="joystick-base"><div class="joystick-knob"></div></div></div>
+      <div class="action-buttons">
+        <button class="action-button break-button" id="breakButton"><span class="action-glyph">⛏</span><span>BREAK</span></button>
+        <button class="action-button jump-button" id="jumpButton"><span class="action-glyph">↑</span><span>JUMP</span></button>
+        <button class="action-button place-button" id="placeButton"><span class="action-glyph">＋</span><span>PLACE</span></button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="loading" id="loading"><span class="loader-cube"></span><span>Growing your world…</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
