@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#111c2a">
+  <title>Coastline Rush — Burnout City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Coastline Rush home"><span class="brand-mark">C</span><span>COASTLINE <b>RUSH</b><small>PARADISE CITY · 01</small></span></a>
+      <div class="mission"><span class="live-dot"></span><span>FREE ROAM</span><i></i><span class="mission-copy">MAKE SOME NOISE</span></div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="hud-left">
+      <div class="score-card glass">
+        <div class="eyebrow"><span class="tiny-star">✦</span> ROAD RAGE</div>
+        <div class="score-line"><span id="score">000000</span><span class="score-unit">PTS</span></div>
+        <div class="score-rule"><span id="score-progress"></span></div>
+        <div class="score-bottom"><span>BEST STREAK</span><b id="best">0</b></div>
+      </div>
+      <div class="combo-card" id="combo-card"><span class="combo-label">CRASH COMBO</span><strong id="combo">x1</strong><span id="combo-note">KEEP IT GOING</span></div>
+    </section>
+    <section class="hud-right">
+      <div class="minimap-card glass"><div class="map-label"><span>PARADISE CITY</span><b>⌖ <span id="district">SUNSET COAST</span></b></div><canvas id="minimap" width="220" height="180"></canvas><div class="map-foot"><span><i class="map-dot player-dot"></i> YOU</span><span><i class="map-dot traffic-dot"></i> TRAFFIC</span></div></div>
+      <div class="speed-card"><div class="speed-wrap"><span id="speed">000</span><small>KM/H</small></div><div class="gear"><span>GEAR</span><b id="gear">1</b></div></div>
+    </section>
+    <div class="toast" id="toast"><span class="toast-icon">✦</span><span id="toast-text">CLEAN HIT!</span><b id="toast-points">+250</b></div>
+    <div class="event-banner" id="event-banner"><span>✦</span><div><b id="event-title">TRAFFIC TAKEDOWN</b><small id="event-subtitle">NICE HIT</small></div></div>
+    <div class="boost-panel glass"><div class="boost-head"><span><i class="bolt">ϟ</i> NITROUS</span><b id="boost-value">0%</b></div><div class="boost-track"><span id="boost-fill"></span><i></i><i></i><i></i></div><div class="boost-caption" id="boost-caption">BUILD YOUR BOOST · DRIFT & WRECK</div></div>
+    <button id="reset" class="reset-button"><span>↻</span> RESET CAR <kbd>R</kbd></button>
+    <div class="controls-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>DRIVE</span><span class="hint-divider"></span><span class="keycap">SPACE</span><span>BOOST / CRASH</span></div>
+    <div class="mobile-controls" aria-label="Driving controls">
+      <div class="steer-controls"><button data-control="left" class="touch-control steer">◀</button><button data-control="right" class="touch-control steer">▶</button></div>
+      <div class="pedal-controls"><button data-control="brake" class="touch-control brake"><span>▼</span><b>BRAKE</b></button><button data-control="gas" class="touch-control gas"><span>▲</span><b>GAS</b></button><button data-control="boost" class="touch-control nitro"><span>ϟ</span><b>BOOST</b></button></div>
+    </div>
+    <div id="start-screen" class="start-screen">
+      <div class="start-content"><div class="start-kicker"><span class="live-dot"></span> YOUR CITY. YOUR RULES.</div><h1>FIND YOUR<br><em>BREAKAWAY.</em></h1><p>Sun on the hood. Open road ahead.<br>Let's see what this city can take.</p><button id="start-button" class="start-button"><span>START YOUR ENGINE</span><b>→</b></button><div class="start-foot">WASD / ARROWS TO DRIVE <i>·</i> SPACE FOR NITRO <i>·</i> R TO RESET</div></div>
+      <div class="start-stats"><div><b>01</b><span>FREE ROAM</span></div><div><b>∞</b><span>NO LIMITS</span></div></div>
+    </div>
+    <div class="loading" id="loading"><span class="loader"></span> BUILDING PARADISE CITY</div>
+  </main>
+  <noscript><style>#loading{display:none}.start-content{display:block}</style></noscript>
+  <script type="module" src="game.js"></script>
+  <script>
+    window.addEventListener('error', (event) => {
+      const loading = document.querySelector('#loading');
+      if (loading) loading.innerHTML = 'GAME LOAD ERROR · CHECK CONSOLE';
+      console.error('[Coastline Rush]', event.error || event.message);
+    });
+  </script>
+</body>
+</html>
